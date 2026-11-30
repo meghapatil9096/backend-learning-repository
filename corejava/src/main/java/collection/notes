@@ -167,7 +167,8 @@ Map : The Map interface is part of the Java Collection Framework. It is used to 
                   element in the returned set is a Map.Entry object representing a key-value pair in the map.
 -----------------------------------------------------------------------------------------------------------------------------------------------------
 
-Collections Utility Class : The Collections class is a utility class in the Java Collection Framework that provides static methods for operating on collections. It includes methods for sorting, searching, and manipulating collections.
+Collections Utility Class : The Collections class is a utility class in the Java Collection Framework that provides static methods for
+                            operating on collections. It includes methods for sorting, searching, and manipulating collections.
         - Collections.sort(list);
         - Collections.reverse(list);
         - Collections.shuffle(list);

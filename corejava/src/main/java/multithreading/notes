@@ -46,8 +46,9 @@ Thread : A thread is a lightweight process. It is the smallest unit of execution
 Synchronization : Synchronization is a technique through which we can control multiple threads or among the number of threads
                   only one thread will enter inside the synchronized block of code at a time.
 
-    note : The main purpose of synchronization is to overcome the problem of multithreading, when multiple threads are trying to access the same resource at same time on that situation its may provides some wrong result. To avoid this problem we can use synchronization.
-           Q) why synchronization is needed in multithreading?
+    note : The main purpose of synchronization is to overcome the problem of multithreading, when multiple threads are trying to access the
+           same resource at same time on that situation its may provides some wrong result. To avoid this problem we can use synchronization.
+    Q) why synchronization is needed in multithreading?
             Multithreading problems :
                    Multithreading is very good whenever we want to complete our task as soon as possible, but in some situation it may
                    provide wrong result or corrupted data, this situation occure when multiple threads are trying to access the same resource at

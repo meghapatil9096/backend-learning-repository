@@ -1,0 +1,75 @@
+1) Diff between Arraylist and LinkedList & which taking less memory & why?
+->       ArrayList              |         LinkedList
+    ------------------------------------------------------------------------
+    - Dynamic Array             |        - Doubly Linked List
+    - index based access        |        - Node based access
+    - Fast searching            |        - Slower searching
+    - Slower insertion/deletion |        - Faster insertion/deletion
+    - Less Memory               |        - More Memory (due to node pointers)
+    -------------------------------------------------------------------------
+
+
+2) Diff between hashmap and concurrent hashmap
+->       HashMap                 |         ConcurrentHashMap
+    ------------------------------------------------------------------------
+    - Not thread-safe            |        - Thread-safe
+    - Allows one null key        |        - Does not allow null keys
+    - Allows multiple null values|        - Does not allow null values
+    - Faster for single-threaded |        - Slower for single-threaded (due to synchronization)
+    -------------------------------------------------------------------------
+
+3) What is Immutable class & where you are using?
+    An immutable object cannot be modified after creation.
+    String is immutable to ensure:
+            - Thread safety
+            - Security
+            - Performance (String pool)
+
+4) Diff between equal operator & equal method
+->       Equal Operator (==)        |         Equal Method (.equals())
+    ------------------------------------------------------------------------
+    - Compares references          |        - Compares content
+    - Checks if both references    |        - Checks if values are equal
+      point to the same object     |
+    - Used for primitive types     |        - Used for objects
+    -------------------------------------------------------------------------
+
+5) Internal working in hashmap
+    HashMap uses an array of buckets to store key-value pairs.
+    Each bucket can contain a linked list or a tree (after Java 8) to handle collisions.
+    When a key is inserted, its hash code is computed and mapped to a bucket index.
+    If multiple keys map to the same bucket, they are stored in a linked list or tree.
+    When retrieving a value, the hash code is computed again to find the bucket,
+    and then the linked list or tree is traversed to find the matching key.
+
+   HashMap--> Internal use array of buckets
+           -> calculate hashcode of key
+           -> map to bucket index
+           -> handle collisions with linked list or tree (after Java 8)
+           -> retrieve value by traversing bucket.
+
+6) What is synchronise black and method & deadlock?
+    Synchronize block: - A synchronized block is a block of code that is synchronized on a specific object.
+                       - It allows only one thread to execute the block at a time, ensuring thread safety.
+
+    Synchronize method: - A synchronized method is a method that is synchronized on the instance of the class.
+                        - It allows only one thread to execute the method at a time, ensuring thread safety.
+
+    Deadlock: - A deadlock occurs when two or more threads are blocked forever, waiting for each other to release resources.
+              - This can happen when two threads hold locks on different resources and each thread is waiting for the other to release its lock.
+
+7) Why there is a need for default methods in interface?
+    Default methods in interfaces were introduced in Java 8 to allow developers to add new methods to interfaces without breaking existing implementations.
+    They provide a way to add functionality to interfaces while maintaining backward compatibility with older versions of Java.
+
+8) Explain consumer and supplier?
+    consumer : take one input and return nothing   e.g. Consumer<String> consumer = (s) -> System.out.println(s);
+    supplier : take nothing and return one output. e.g. Supplier<String> supplier = () -> "Hello, World!";
+
+9) Write a query to fetch the 2nd max salary of an employee of each department ?
+     select department, max(salary) as second_max_salary
+     from employee
+     where salary < (select max(salary) from employee e2
+                        where e2.department = employee.department)
+     group by department;
+
